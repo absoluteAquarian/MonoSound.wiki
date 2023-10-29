@@ -1,0 +1,8 @@
+MonoSound is a MonoGame library that aims to make audio-related logic easier to handle.
+
+**Page List:**
+- Audio Streaming
+- Basic Setup
+- Custom Audio Formats
+- Sound Filtering
+- SoundEffect Loading
