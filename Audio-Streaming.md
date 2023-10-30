@@ -93,6 +93,10 @@ Listed below is every important API that you should be aware of:
   - `virtual` method
   - Sets the location of the next batch of samples to read
   - Automatically calls `void ApplyImmediateJump(double)`
+- `void ApplyFilters(params int[])`
+  - Applies the specified filter IDs to all audio data that will be read, or removes any active filters if `null` is passed
+  - Can be called while the stream is playing
+  - Audio streaming currently only supports the Low Pass, High Pass and Band Pass filter types
 
 ## SegmentedOggStream
 This type in the `MonoSound.Default` namespace represents an `.ogg` stream that can have multiple (optionally) looping sections.  
