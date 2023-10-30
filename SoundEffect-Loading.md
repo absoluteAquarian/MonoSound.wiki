@@ -4,6 +4,7 @@
 Table of Contents |
 --- |
 [Preface](#preface) |
+[How to Load Sounds](#how-to-load-sounds) |
 [XACT Support](#xact-support) |
 [Applying Sound Filters](#applying-sound-filters) |
 [Stream Sources](#stream-sources) |
