@@ -30,7 +30,7 @@ By default, MonoSound supports loading audio files from the following formats:
 - Compiled SoundEffect (`.xnb`)
 - [XACT Banks](#xact-support)
 
-Custom audio formats outside of these can also be supported, although they have to be manually registered.  
+Custom audio formats outside of these can also be supported, although they have to be registered if they want to be detected by this method.  
 See the [Custom Audio Formats](Custom-Audio-Formats) page for more information.
 
 ## XACT Support
