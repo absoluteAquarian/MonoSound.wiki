@@ -73,6 +73,8 @@ Listed below is every important API that you should be aware of:
   - Plays or resumes the audio stream
 - `void Pause()`
   - Pauses the audio stream
+- `void Resume()`
+  - Resumes the audio stream if it is paused
 - `view Stop()`
   - Stops the audio stream
   - Resets the audio stream to the start
