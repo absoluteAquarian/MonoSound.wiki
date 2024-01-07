@@ -57,7 +57,7 @@ filteredEffect.Play();
 ```
 
 If you want to apply multiple filters to a `SoundEffect`, call `EffectLoader.GetMultiFilteredEffect()` instead:
-```
+```cs
 SoundEffect filteredEffect = EffectLoader.GetMultiFilteredEffect("Content/spooky.mp3", id, id2);
 filteredEffect.Play();
 ```
