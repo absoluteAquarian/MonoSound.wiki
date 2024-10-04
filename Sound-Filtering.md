@@ -35,14 +35,15 @@ This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
   - Range: `0` to `1`
+  - Default value: `1`
 - Frequency Cap
   - The frequency threshold
-  - Default value: `2000`
   - Range: `10` to `8000`
+  - Default value: `2000`
 - Resonance
   - How strongly the filter modifies samples above the frequency cap
-  - Default value: `2`
   - Range: `0.1` to `20`
+  - Default value: `2`
 
 To register a _Low Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.LowPass`:
 ```cs
@@ -59,14 +60,15 @@ This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
   - Range: `0` to `1`
+  - Default value: `1`
 - Frequency Cap
   - The frequency threshold
-  - Default value: `2000`
   - Range: `10` to `8000`
+  - Default value: `2000`
 - Resonance
   - How strongly the filter modifies samples below the frequency cap
-  - Default value: `2`
   - Range: `0.1` to `20`
+  - Default value: `2`
 
 To register a _Band Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.BandPass`:
 ```cs
@@ -82,14 +84,15 @@ This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
   - Range: `0` to `1`
+  - Default value: `1`
 - Frequency Cap
   - The frequency threshold
-  - Default value: `2000`
   - Range: `10` to `8000`
+  - Default value: `2000`
 - Resonance
   - How strongly the filter modifies samples below the frequency cap
-  - Default value: `2`
   - Range: `0.1` to `20`
+  - Default value: `2`
 
 To register a _High Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.HighPass`:
 ```cs
@@ -105,16 +108,20 @@ This filter has 4 parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
   - Range: `0` to `1`
+  - Default value: `1`
 - Delay
   - How many seconds should pass between each echo
   - Range: `0` to `float.MaxValue`
+  - Default value: `0.3`
 - Decay Factor
   - The factor applied to each successive echo's volume
   - Range: `0` to `1`
+  - Default value: `0.7`
 - Sample Bias
   - The bias toward older samples when mixing echoes with "current" samples
   - Range `0` to `1`
-  - `0` = no bias, `1` = full bias
+    - `0` = no bias, `1` = full bias
+  - Default value: `0`
 
 To register an _Echo_ filter, call `FilterLoader.RegisterEchoFilter()`:
 ```cs
