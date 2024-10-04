@@ -34,13 +34,15 @@ The _Low Pass_ sound filter reduces the amplitude of all frequencies above a spe
 This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
-  - Valid range: `0` to `1`
+  - Range: `0` to `1`
 - Frequency Cap
   - The frequency threshold
-  - Expected range: `1000` to `8000`
+  - Default value: `2000`
+  - Range: `10` to `8000`
 - Resonance
   - How strongly the filter modifies samples above the frequency cap
-  - Expected range: `2` to `20`
+  - Default value: `2`
+  - Range: `0.1` to `20`
 
 To register a _Low Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.LowPass`:
 ```cs
@@ -56,13 +58,15 @@ That may be confusing, but just treat the _Band Pass_ as a pseudo-combination of
 This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
-  - Valid range: `0` to `1`
+  - Range: `0` to `1`
 - Frequency Cap
   - The frequency threshold
-  - Expected range: `1000` to `8000`
+  - Default value: `2000`
+  - Range: `10` to `8000`
 - Resonance
   - How strongly the filter modifies samples below the frequency cap
-  - Expected range: `2` to `20`
+  - Default value: `2`
+  - Range: `0.1` to `20`
 
 To register a _Band Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.BandPass`:
 ```cs
@@ -77,13 +81,15 @@ The _High Pass_ sound filter reduces the amplitude of all frequencies below a sp
 This filter has three parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
-  - Valid range: `0` to `1`
+  - Range: `0` to `1`
 - Frequency Cap
   - The frequency threshold
-  - Expected range: `1000` to `8000`
+  - Default value: `2000`
+  - Range: `10` to `8000`
 - Resonance
   - How strongly the filter modifies samples below the frequency cap
-  - Expected range: `2` to `20`
+  - Default value: `2`
+  - Range: `0.1` to `20`
 
 To register a _High Pass_ filter, call `FilterLoader.RegisterBiquadResonantFilter()` with `SoundFilterType.HighPass`:
 ```cs
@@ -98,16 +104,16 @@ The _Echo_ sound filter causes previous samples in an audio file to be overlappe
 This filter has 4 parameters:
 - Strength / Wetness
   - How strongly the filter modifies all samples
-  - Valid range: `0` to `1`
+  - Range: `0` to `1`
 - Delay
   - How many seconds should pass between each echo
-  - Valid range: any value > 0
+  - Range: `0` to `float.MaxValue`
 - Decay Factor
   - The factor applied to each successive echo's volume
-  - Valid range: `0` to `1`
+  - Range: `0` to `1`
 - Sample Bias
   - The bias toward older samples when mixing echoes with "current" samples
-  - Valid range `0` to `1`
+  - Range `0` to `1`
   - `0` = no bias, `1` = full bias
 
 To register an _Echo_ filter, call `FilterLoader.RegisterEchoFilter()`:
