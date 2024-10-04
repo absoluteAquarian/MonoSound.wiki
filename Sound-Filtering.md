@@ -111,7 +111,7 @@ This filter has 4 parameters:
   - Default value: `1`
 - Delay
   - How many seconds should pass between each echo
-  - Range: `0` to `float.MaxValue`
+  - Range: `0.0001` to `float.MaxValue`
   - Default value: `0.3`
 - Decay Factor
   - The factor applied to each successive echo's volume
