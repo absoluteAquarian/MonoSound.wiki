@@ -55,11 +55,17 @@ Once you have the IDs for the registered filters, you can load a `SoundEffect` t
 ```cs
 SoundEffect filteredEffect = EffectLoader.GetFilteredEffect("Content/spooky.mp3", id);
 filteredEffect.Play();
+// Or, if you have the filter instance
+SoundEffect filteredEffect = EffectLoader.GetFilteredEffect("Content/spooky.mp3", /* SoLoudFilterInstance */instance);
+filteredEffect.Play();
 ```
 
 If you want to apply multiple filters to a `SoundEffect`, call `EffectLoader.GetMultiFilteredEffect()` instead:
 ```cs
 SoundEffect filteredEffect = EffectLoader.GetMultiFilteredEffect("Content/spooky.mp3", id, id2);
+filteredEffect.Play();
+// Or, if you have the filter instances
+SoundEffect filteredEffect = EffectLoader.GetMultiFilteredEffect("Content/spooky.mp3", /* SoLoudFilterInstance */instance, instance2);
 filteredEffect.Play();
 ```
 
@@ -67,39 +73,24 @@ In a similar vein, XACT `SoundEffect` can have filters applied to them via `Effe
 ```cs
 SoundEffect filteredEffect = EffectLoader.GetBankFilteredEffect("Content/Sound Bank.xsb", "Content/Wave Bank.xwb", "mysound", id);
 filteredEffect.Play();
+// Or, if you have the filter instance
+SoundEffect filteredEffect = EffectLoader.GetBankFilteredEffect("Content/Sound Bank.xsb", "Content/Wave Bank.xwb", "mysound", /* SoLoudFilterInstance */instance);
+filteredEffect.Play();
 ```
 ... as well as `EffectLoader.GetBankMultiFilteredEffect()`:
 ```cs
 SoundEffect filteredEffect = EffectLoader.GetBankMultiFilteredEffect("Content/Sound Bank.xsb", "Content/Wave Bank.xwb", "mysound", id, id2);
 filteredEffect.Play();
+// Or, if you have the filter instances
+SoundEffect filteredEffect = EffectLoader.GetBankMultiFilteredEffect("Content/Sound Bank.xsb", "Content/Wave Bank.xwb", "mysound", /* SoLoudFilterInstance */instance, instance2);
+filteredEffect.Play();
 ```
 
 ## Stream Sources
-MonoSound also supports loading audio from `System.IO.Stream` objects, although the API is slightly different.  
-For non-XACT audio, an additional `MonoSound.AudioType` constant has to be provided to indicate what format the stream is in.
+To load sound effects from a `System.IO.Stream`, you have to use the appropriate overload for `GetEffect()`, `GetFilteredEffect()`, etc.
 
-The aforementioned methods have the following definitions when loading from `Stream` objects:
-- `GetEffect`
+If `Controls.LogFilters` is set to `true` and `Controls.LogDirectory` is set to a valid directory, all filtered `SoundEffect`s will be logged.  
+Since `System.IO.Stream` doesn't have a name, a name for the logged file has to be specified in the method call.
 ```cs
-SoundEffect GetEffect(Stream stream, AudioType fileType)
-```
-- `GetFilteredEffect`
-```cs
-SoundEffect GetFilteredEffect(Stream stream, AudioType type, string nameIndicator, int filterID)
-```
-- `GetMultiFilteredEffect`
-```cs
-SoundEffect GetMultiFilteredEffect(Stream stream, AudioType type, string nameIndicator, params int[] filterIDs)
-```
-- `GetEffectFromBank`
-```cs
-SoundEffect GetBankEffect(Stream soundBankSource, string soundBankIdentifier, Stream waveBankSource, string waveBankIdentifier, string cueName)
-```
-- `GetBankFilteredEffect`
-```cs
-SoundEffect GetBankFilteredEffect(Stream soundBankSource, string soundBankIdentifier, Stream waveBankSource, string waveBankIdentifier, string cueName, int filterID)
-```
-- `GetBankMultiFilteredEffect`
-```cs
-SoundEffect GetBankMultiFilteredEffect(Stream soundBankSource, string soundBankIdentifier, Stream waveBankSource, string waveBankIdentifier, string cueName, params int[] filterIDs)
-```
+// The logged file will be named something like "spookyLOWPASS_filtered_2024-10-15_17-40-53-101.wav"
+SoundEffect filteredEffect = EffectLoader.GetFilteredEffect(soundStream, "spookyLOWPASS", /* BiquadResonantFilterInstance */bqrInstance);
