@@ -67,8 +67,15 @@ Listed below is the publicly-visible API for `CustomAudioFormat`:
   - Throw an exception here to prevent the format from being registered (`SegmentedOggStream` does this)
 - `FormatWav ReadWav(string)`
   - Fully decode the audio at the given file to the WAVE format via `FormatWav`
+- `FormatWav ReadWav(string, object)`
+  - Fully decode the audio at the given file to the WAVE format via `FormatWav`
+  - An optional object is provided for use when reading the file
 - `FormatWav ReadWav(Stream)`
   - Fully decodes the audio in the given data stream to the WAVE format via `FormatWav`
+  - Return `null` if the stream was not in the correct format
+- `FormatWav ReadWav(Stream)`
+  - Fully decodes the audio in the given data stream to the WAVE format via `FormatWav`
+  - An optional object is provided for use when reading the stream
   - Return `null` if the stream was not in the correct format
 - `StreamPackage CreateStream(string, object)`
   - Create an audio stream that will read the data from the file
