@@ -16,6 +16,7 @@ By default, MonoSound supports loading and streaming audio files from the follow
 - MPEG Audio Layer III (`.mp3`)
 - Compiled SoundEffect (`.xnb`)
 - XACT Banks (`.xwb` and `.xsb`)
+- Ram PCM Audio (`.pcm`)
 
 If you want to use another audio format, you'll have to register the format.  By doing so, MonoSound will attempt to load the audio using the format when the default formats don't apply to a given file or stream.
 
