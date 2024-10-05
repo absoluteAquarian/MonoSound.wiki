@@ -164,6 +164,13 @@ To assign a value to a `SoLoudFilter.Parameter<T>` or `SoLoudFilter.BoolParamete
 ```cs
 bqrInstance.paramFrequency.Value = 2500;  // Updates the BQR frequency parameter to 2500 Hz
 ```
+Some filter parameters (notably, `EchoFilter.paramDelay`) don't support live updating in certain scenarios.  To update them, resetting the instance maybe required:
+```cs
+// Initial delay was 0.5s, and attempting to use a larger value will be ignored.
+// Hence, resetting the filter is necessary.  This causes the echo filter to be cleared, however.
+echoInstance.paramDelay.Value = 0.7f;
+echoInstance.Reset();
+```
 
 ### Parameter Faders
 `SoLoudFilter.Parameter<T>` also has a `SoLoudFader<T> Fader { get; }` property for implementing the fader behavior from SoLoud.
