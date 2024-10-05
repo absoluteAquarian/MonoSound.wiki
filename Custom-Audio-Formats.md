@@ -74,7 +74,7 @@ Listed below is the publicly-visible API for `CustomAudioFormat`:
 - `FormatWav ReadWav(Stream)`
   - Fully decodes the audio in the given data stream to the WAVE format via `FormatWav`
   - Return `null` if the stream was not in the correct format
-- `FormatWav ReadWav(Stream)`
+- `FormatWav ReadWav(Stream, object)`
   - Fully decodes the audio in the given data stream to the WAVE format via `FormatWav`
   - An optional object is provided for use when reading the stream
   - Return `null` if the stream was not in the correct format
