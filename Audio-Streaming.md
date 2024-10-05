@@ -32,7 +32,7 @@ By default, MonoSound supports streaming audio files from the following formats:
 - MPEG Audio Layer III (`.mp3`)
 - Compiled SoundEffect (`.xnb`)
 - [XACT Banks](#xact-support)
-- Raw PCM Audio (`.pcm`)
+- Raw PCM Audio (`.pcm`) via `class PcmFormat : CustomAudioFormat`
 
 Custom audio formats outside of these can also be supported, although they have to be registered if they want to be detected by this method.  
 See the [Custom Audio Formats](Custom-Audio-Formats) page for more information.
