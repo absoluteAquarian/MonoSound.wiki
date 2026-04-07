@@ -100,6 +100,15 @@ Listed below is every important API that you should be aware of:
   - Applies the specified filter IDs to all audio data that will be read, or removes any active filters if `null` is passed
   - Can be called while the stream is playing
   - Audio streaming currently only supports the Low Pass, High Pass and Band Pass filter types
+- `void AcquireLock()`
+  - Acquires a lightweight lock for use in controlling access to critical variables
+  - Blocks the current thread until the lock is released, unless the thread which acquired the lock is the current thread
+  - Must be paired with a call to `ReleaseLock()`
+  - _**Accesses to and modifications on any variables used by the above methods AND outside the class should be locked**_
+    - For an example, check the source code for `SegmentedOggStream`
+- `void ReleaseLock()`
+  - Releases the lock acquired by `AcquireLock()`
+  - Does nothing if no lock is present; otherwise, throws an exception if the current thread wasn't the thread which acquired the lock
 
 ## SegmentedOggStream
 This type in the `MonoSound.Default` namespace represents an `.ogg` stream that can have multiple (optionally) looping sections.  
@@ -112,7 +121,7 @@ Shown below is a snippet from `MonoSound.Tests` that loads the stream:
 ```cs
 streamedSegmentedSound = (SegmentedOggStream)StreamLoader.GetStreamedSound("Content/bonetrousle.ogg", new SegmentedOggFormat(), true, new IAudioSegment[] {
 	// Intro
-	new Segment(TimeSpan.Zero, TimeSpan.FromSeconds(31.95)),
+	new StartSegment(TimeSpan.FromSeconds(31.95)),
 	// Main loop
 	new Segment(TimeSpan.FromSeconds(31.95), TimeSpan.FromSeconds(89.55)),
 	// Ending
@@ -120,7 +129,7 @@ streamedSegmentedSound = (SegmentedOggStream)StreamLoader.GetStreamedSound("Cont
 });
 ```
 
-`StartSegment` (not shown), `Segment` and `EndSegment` are predefined types that use the `MonoSound.Default.IAudioSegment` interface.
+`StartSegment`, `Segment` and `EndSegment` are predefined types that use the `MonoSound.Default.IAudioSegment` interface.
 
 ### Jumping to a Segment
 Jumping to another segment can be performed immediately, or after the current segment ends.  
