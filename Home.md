@@ -1,6 +1,6 @@
 MonoSound is a MonoGame library that aims to make audio-related logic easier to handle.
 
-The current latest release is version _**1.8.1**_, so if you aren't using that version, these docs may not be accurate.
+The current latest release is version _**1.8.1.1**_, so if you aren't using that version, these docs may not be accurate.
 
 **Page List:**
 - [Audio Streaming](Audio-Streaming)
